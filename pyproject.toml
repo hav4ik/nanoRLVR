@@ -1,0 +1,35 @@
+[project]
+name = "nanorlvr"
+version = "0.1.0"
+description = "A scalable and hackable RLVR trainer"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "cut-cross-entropy",
+    "flash-attn>=2.8.3",
+    "liger-kernel",
+    "loguru>=0.7.3",
+    "math-verify>=0.8.0",
+    "muon-fsdp2>=0.3.0",
+    "nvidia-ml-py>=13.580.65",
+    "omegaconf>=2.3.0",
+    "pandas>=2.3.2",
+    "peft>=0.17.1",
+    "ray[default]>=2.49.2",
+    "ring-flash-attn>=0.1.8",
+    "sglang-router>=0.1.9",
+    "sglang[all]>=0.5.3rc0",
+    "torch>=2.8.0",
+    "torchao>=0.9.0",
+    "torchaudio>=2.8.0",
+    "torchvision>=0.23.0",
+    "transformers>=4.56.0",
+    "wandb>=0.21.3",
+]
+
+[tool.uv]
+no-build-isolation-package = ['flash-attn']
+
+[tool.uv.sources]
+cut-cross-entropy = {git = "https://github.com/apple/ml-cross-entropy.git", rev = "c0b5f093" }
+liger-kernel = {git = "https://github.com/linkedin/Liger-Kernel.git", rev = "cf43acd9" }
