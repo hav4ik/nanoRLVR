@@ -37,16 +37,33 @@ pip install -r pyproject.toml
 ### Training
 On a single node, run:
 ```bash
-uv run src/train.py --config config/config.yaml --output_dir ./output
+uv run src/train.py --config config.yaml --output_dir output/
 ```
 
 If you have multiple nodes, start a Ray cluster on the head node, ensure your data and output directories are on a
 shared filesystem (like NFS or Cloud Bucket), then run:
 ```bash
-uv run src/train.py \
-    --config config/config.yaml \
-    --output_dir ./output \
-    --address <head_node_ip>:<port>
+uv run src/train.py --config config.yaml --output_dir output/ --address <head_addrp>:<port>
+```
+
+### Convert FSDP Checkpoint to HuggingFace format
+After training, you can convert the FSDP checkpoint to HuggingFace format using:
+```bash
+uv run src/convert.py \
+    --config_file <experiment_dir>/config.yaml \
+    --input_fsdp_model_dir <experiment_dir>/checkpoints/step_<step_number> \
+    --output_hf_model_dir <hf_output_dir>
+```
+
+### Evaluation
+To evaluate the trained model on GSM8K dataset, run:
+```bash
+uv run src/eval.py \
+    --model_path <hf_output_dir> \
+    --tp_size 2 \
+    --data_path hf://datasets/chankhavu/nanorlvr-examples/gsm8k_test.parquet \
+    --task_format gsm8k \
+    --max_gen_tokens 1024
 ```
 
 ### Troubleshooting
@@ -54,10 +71,8 @@ If you encounter any issues, please refer to the [Troubleshooting](docs/troubles
 
 ## :construction: Next Steps
 
-- Reach veRL Pass@1 performance with Qwen2.5-0.5B-Instruct on a single node with 2x3090RTX on GSM8K.
-  Refine techniques and parameters to beat the training time of veRL.
-- Reach DeepScaleR performance (40% AIME'24 with DeepSeek-R1-Distill-1.5B) on a single node with 8xH100.
-  Cut the cost at least in half, compared to the reported $5000 by Agentica AI team.
+- Accelerate training with FP8 support for training and KV cache, and speculative decoding (Eagle-3) for rollouts.
+- Reach DeepScaleR performance (40% AIME'24 with DeepSeek-R1-Distill-1.5B) on a single node with 8xH100. Cut the cost by at least 10 times, compared to the reported $4500 by Agentica AI team.
 
 
 [sglang]: https://github.com/sgl-project/sglang
